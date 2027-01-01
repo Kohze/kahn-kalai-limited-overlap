@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Ent}{\operatorname{Ent}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Pinning increasing families with limited overlap}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\hypersetup{pdfauthor={Robin Gounder and Samuel Schmidt},pdftitle={Pinning increasing families with limited overlap},pdfkeywords={Boolean cube, influence, inverse isoperimetry, monotone CNF, product measures}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let an increasing event be the intersection of increasing events with small
+certificates. We bound the cost of fixing coordinates to one in terms of
+the mean weighted number of pivotal coordinates and the overlaps of the
+supports. The bound is exact for disjoint clauses of a suitable common
+failure probability. For monotone conjunctive normal forms of width at
+most $C^3$ with pairwise intersections of bounded size, we obtain
+$(1+o(1))e^C$ for the least size coefficient in the inverse conjecture
+of Kahn and Kalai. The bound is uniform in the common bias and allows
+arbitrarily many clauses through a coordinate. The proof uses
+Turturean's general theorem at high bias. We also give a stability
+estimate on conditional sections.
+\end{abstract}
+\noindent\textit{Keywords.} Boolean cube, product measures, inverse isoperimetry, influences, monotone CNF.
+
+\section{The cost of fixing coordinates}
+Let $\mu$ be a product measure on $\{0,1\}^n$ with one-probabilities
+$p_i\in(0,1)$, and set $q_i=1-p_i$. All logarithms are natural.
+Write $X$ for a sample, $X^{S,0}$ for the result of clearing $S$, and
+$\mu_J$ for the product law with all coordinates of $J$ fixed to one.
+For an increasing event $F$ of probability $m>0$ put $\nu=\mu(\cdot\mid F)$.
+We use Turturean's notation and weights \cite{T}, writing
+\[
+ B_i=\nu(X^{\{i\},0}\notin F),\quad B=\sum_i B_i,\quad
+ c_i=\frac{q_i\log(1/q_i)}{p_i},\quad c_*=\min_i c_i,\quad W=\sum_i c_i B_i.
+\]
+Thus $W$ is the quantity denoted by $B_c(F)$ in \cite{T}. We have
+$0<c_i\le1$ by $\log x\le x-1$. For $\gamma>0$ let
+\[
+ V_\gamma=\min_{J\subseteq[n]}\{\gamma |J|-\log\mu_J(F)\}.
+\]
+Turturean proves the inverse conjecture of Kahn and Kalai
+\cite[Conjecture 6(a)]{KK} and shows that for $\gamma=e^{-L}$,
+$V_\gamma\le (2+o(1))W/L$ uniformly in increasing families and biases.
+His dual tribes construction requires a leading constant at least one.
+He asks for the optimal constant in the final section of \cite{T}.
+We study the gap for intersections of local constraints.
+
+Suppose $F=\bigcap_{j=1}^N G_j$, where each increasing event $G_j$ depends
+only on $U_j\subseteq[n]$ and is forced by fixing at most $t$ coordinates
+to one, with $t\ge1$. For each $j$ let $\mathcal S_j$ consist of the
+distinct inclusion-maximal nonempty sets among
+$U_j\cap U_k$, $k\ne j$. Put
+\begin{equation}\label{overlap}
+ M=\max_j\sum_{S\in\mathcal S_j}\sum_{i\in S}
+                 \prod_{h\in S\setminus\{i\}}q_h^{-1}.
+\end{equation}
+In particular $M=0$ for disjoint supports. If supports of size at most
+$R$ meet pairwise in at most one bit, then $M\le R$, regardless of the
+number of constraints using any one bit.
+
+\begin{theorem}\label{main}
+Put $h(a)=a\log(1/a)/(1-a)$ for $0<a<1$, $h(0)=0$, and set
+\[
+ \rho=\frac{h(1-e^{-t\gamma})}{t\gamma},\qquad
+ \lambda=\left(\rho^{-1}+\frac{\gamma M}{c_*}\right)^{-1}.
+\]
+Then $\lambda V_\gamma\le W$. Moreover
+$\rho\ge\log(1/(t\gamma))$.
+\end{theorem}
+
+For $\gamma=e^{-L}$, $\log t=o(L)$ and $LM/c_*=o(e^L)$, the result gives
+$V_\gamma\le(1+o(1))W/L$. A single OR clause with failure probability
+$1-e^{-\gamma}$ gives equality in Theorem~\ref{main} with $t=1$.
+Indeed $V_\gamma=\gamma$ and $W=h(1-e^{-\gamma})$ by direct calculation.
+Both quantities add over disjoint clauses.
+
+\section{Counting pivotal coordinates on sections}
+We record the entropy estimate used below. On a product cube let $G$ be
+increasing with failure probability $b<1$. Write $I_i(G)$ for the
+probability of disagreement between its two sections at $i$. Then
+\begin{equation}\label{dual}
+ b\log(1/b)\le\sum_i q_i\log(1/q_i)I_i(G).
+\end{equation}
+Indeed, for $f=\ind_{G^c}$, the entropy
+$\Ent(f)=\E(f\log f)-\E f\log\E f$ is at most the sum of expected
+one-coordinate entropies. To see this, split the entropy into the expected
+entropy in the last coordinate and the entropy of the average in that
+coordinate. Iterate and use convexity of each one-coordinate entropy
+(the log-sum inequality). Such an entropy is zero on a constant section
+and $q_i\log(1/q_i)$ on a nonconstant one. This proves \eqref{dual}, with
+$0\log(1/0)=0$. Since a present pivotal bit has unconditioned probability
+$p_i I_i(G)$, the conditional expected pivotal weight is at least $h(b)$.
+
+\begin{lemma}\label{scalar}
+For $u>0$ and $0\le a<1$,
+\[
+ \min\{u,-\log(1-a)\}\le \frac{u}{h(1-e^{-u})}h(a).
+\]
+\end{lemma}
+\begin{proof}
+The function $h$ is increasing by $-\log a\ge1-a$. For $a\ge1-e^{-u}$
+this suffices. For $0<a\le1-e^{-u}$, put $x=-\log a$. The ratio
+\[
+ \frac{-\log(1-a)}{h(a)}
+  =\frac{1-\sum_{k\ge1}e^{-kx}/(k(k+1))}{x}
+\]
+decreases in $x$ because the numerator is concave and vanishes at zero.
+Thus the largest ratio occurs at the crossing. At $a=0$ both sides vanish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $H=\{i:c_i B_i\ge\gamma\lambda\}$, $T_j=U_j\setminus H$, and
+$\eps=\gamma\lambda M/c_*$. Then $1-\eps=\lambda/\rho>0$. We first
+charge the price of fixing $H$ to its own pivotal weight:
+$\lambda\gamma |H|\le\sum_{i\in H}c_i B_i$.
+All the following pivotal counts still use the original law $\nu$.
+
+Let $E_j$ be the event that $X^{T_j,0}$ satisfies every constraint other
+than $G_j$. We claim $\nu(E_j)\ge1-\eps$. If $E_j$ fails at $X\in F$,
+some $G_k$ fails on clearing $(U_k\cap U_j)\setminus H$. By monotonicity,
+$F$ fails on clearing $S\setminus H$ for some $S\in\mathcal S_j$.
+For each such $S$, clear its bits outside $H$ in a fixed order. Suppose
+the first loss of membership occurs at $i$, and the earlier cleared bits
+form $A$. Then $X^{A,0}$ belongs to $F$ and is pivotal at $i$.
+The $\mu$-probability of the latter event is at most
+$m B_i/\prod_{h\in A}q_h$, by conditioning on the zeros in $A$.
+Dividing by $m$ and taking the union bound gives
+\[
+ \nu(E_j^c)\le
+ \sum_{S\in\mathcal S_j}\sum_{i\in S\setminus H}
+ B_i\prod_{h\in S\setminus\{i\}}q_h^{-1}\le\eps.
+\]
+
+Condition now on the bits outside $T_j$. These determine $E_j$.
+When $E_j$ holds, all other constraints are satisfied for every filling
+of $T_j$. On an outside assignment of positive $\nu$-probability, the
+law of the remaining bits is then the product law conditioned only on
+the section of $G_j$. Let $b_j$ be the product failure probability of
+this section. We have $b_j<1$ and $b_j\ge a_j:=1-\mu_H(G_j)$, since
+fixing the other support bits to one can only help.
+
+By \eqref{dual} the conditional expected pivotal weight on $T_j$ is at
+least $h(b_j)\ge h(a_j)$ on $E_j$. For any $X\in F$, a pivotal bit
+$i\in T_j$ counted on $E_j$ must break $G_j$ on deletion and cannot
+break any other constraint. Thus no such bit is counted by two distinct
+indices $j$. Consequently,
+\begin{equation}\label{count}
+ \sum_{i\notin H}c_iB_i\ge\sum_j\E_\nu[\ind_{E_j}h(b_j)]
+ \ge (1-\eps)\sum_j h(a_j).
+\end{equation}
+Here and below the integrand is zero off $E_j$.
+
+In addition to $H$, pin a certificate for every $j$ with
+$-\log(1-a_j)>t\gamma$. For the other constraints their probabilities
+are at least $1-a_j$ under the resulting product law. Increasing events
+are positively associated under a product measure, as follows by induction
+from the nonnegative covariance of two increasing functions of one bit.
+Hence
+\[
+ V_\gamma\le\gamma |H|+\sum_j\min\{t\gamma,-\log(1-a_j)\}.
+\]
+Lemma~\ref{scalar}, \eqref{count} and $1-\eps=\lambda/\rho$ give the
+desired inequality. Finally, for $u=t\gamma$,
+$\rho=(e^u-1)\log(1/(1-e^{-u}))/u\ge\log(1/u)$.
+\end{proof}
+
+\section{The size coefficient in the inverse problem}
+A monotone CNF is an intersection of OR clauses. Its width is the
+maximum number of variables in a clause. Fix an integer $s\ge1$.
+For $C>0$ restrict to such formulas of width at most $C^3$ with
+pairwise clause intersections of size at most $s$. Take a common bias
+$p$, $0<m<1$ and $D=-\log m$. By differentiating the product measure,
+$B=p\,m'(p)/m$. Let $K_s(C)$ be the infimum of $K$ for which, uniformly
+in these formulas and $p$ with $B\le CD$, there is a set $J$ with
+\[
+ |J|\le KD,\qquad \mu_J(F)\ge(1+\delta)m
+\]
+for some $\delta>0$ depending only on $C,s$.
+
+\begin{theorem}\label{size}
+For fixed $s$, as $C\to\infty$ we have $K_s(C)=(1+o(1))e^C$.
+\end{theorem}
+\begin{proof}
+Write $q=1-p$, $c=q\log(1/q)/p$, and take $L=C+1/C$,
+$\gamma=e^{-L}$ and $t=1$. If $q\ge1/4$, then $c\ge\log(4)/3$
+by monotonicity in $q$, and
+\[
+ M\le\sum_{r=1}^s\binom{\lfloor C^3\rfloor}{r}r4^{r-1}.
+\]
+Thus $\lambda\ge(L^{-1}+e^{-L}M/c)^{-1}\ge C+1/(2C)$
+eventually, uniformly in $p$. As $W=cB\le CD$, Theorem~\ref{main}
+implies $V_\gamma\le\alpha D$ with $\alpha=C/(C+1/(2C))$.
+
+If $q<1/4$, use the weighted tradeoff in \cite[Section 1]{T},
+which for $L\ge1024$ gives
+\[
+ V_\gamma\le\kappa(L)W,\qquad
+ \kappa(L)=\frac{2(1+1/L)}{L-20\log L}+\frac{2}{L^2}.
+\]
+Since $c\le\log(4)/3$ and $L\kappa(L)\to2$, the same estimate
+$V_\gamma\le\alpha D$ holds eventually as $2\log(4)/3<1$.
+
+For $a=1-m$, \eqref{dual} gives
+$a\log(1/a)\le mW\le CmD\le Ca$, using $-m\log m\le1-m$.
+Hence $D\ge a\ge e^{-C}$. A minimizer of $V_\gamma$ therefore uses
+at most $e^L D$ pins and raises the probability by a factor at least
+$\exp((1-\alpha)e^{-C})>1$. This proves the upper bound.
+
+For the other direction, take a single block of the dual tribes example
+in \cite[Section 3]{T}. Set $p=C^{-2}$ and
+$\ell=\lfloor(C-1/C)q/p\rfloor$. For large $C$, the OR of $\ell\le C^3$
+bits has failure probability $a=q^\ell=\exp(-C+O(1/C))$. Directly,
+\[
+ \frac{B}{D}=\frac{\ell p}{q}\frac{a}{(1-a)(-\log(1-a))}
+ \le\frac{C-1/C}{1-a}\le C .
+\]
+Any strict increase needs at least one pin, so $K_s(C)\ge1/D=
+(1+o(1))e^C$.
+\end{proof}
+
+\section{A stability estimate on the sections}
+For common bias $p\in[\eta,1-\eta]$, $0<\eta<1/2$, reflect the bits of
+each failure section on $E_j$ to obtain an increasing event at bias $q$.
+Write $d_j$ for its distance in measure to the class of coordinate
+permutations of the lexicographic initial segment of the same mass $b_j$,
+adjoining countably many unused bits. Let $C_\eta$ denote the constant
+in the linear stability theorem of \cite{GS}.
+
+\begin{corollary}
+Under the preceding hypotheses,
+\[
+ W-\lambda V_\gamma\ge
+ \frac{\log(1/q)}{pC_\eta}\sum_j
+ \E_\nu\left[\ind_{E_j}\frac{d_j}{1-b_j}\right].
+\]
+\end{corollary}
+\begin{proof}
+The perimeter $pq\sum_i I_i$ of the reflected section is at least the
+lexicographic perimeter plus $d_j/C_\eta$ by \cite{GS}. The lexicographic
+perimeter is at least $p b_j\log(1/b_j)/\log(1/q)$ by \eqref{dual}
+applied to the complementary event after reflection back. For countably
+many coordinates this follows by applying entropy tensorization to the
+conditional expectations on finite prefixes, using convexity in the
+remaining bits and bounded convergence. Multiplying the perimeter estimate
+by $\log(1/q)/(p(1-b_j))$ gives the extra term on each section in
+\eqref{count}. The rest of the proof of Theorem~\ref{main} is unchanged.
+\end{proof}
+The estimate concerns the individual sections. It gives no common ordering
+of their coordinates. The sharp leading constant for unrestricted
+increasing families in \cite{T} remains open.
+
+\section*{Data and code}
+The \href{https://github.com/Kohze/kahn-kalai-limited-overlap}{paper repository}
+contains the source and finite checks. The checks include all nonconstant
+monotone Boolean functions on four bits and examples with overlapping
+constraints. The proofs above do not rely on these computations.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development,
+exposition, proof checking and computational tests. This preprint awaits
+independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{GS} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/biased-cube-isoperimetry/blob/fd6079d65d1e4993ffa1fa7df5856bcf4c5d72d6/Biased-Cube.tex}{Sharp edge isoperimetry and stability on the biased cube},
+preprint (2026).
+\bibitem{KK} J. Kahn and G. Kalai,
+\href{https://arxiv.org/abs/math/0603218v2}{Thresholds and expectation thresholds},
+Combin. Probab. Comput. 16 (2007), 495--502.
+\bibitem{T} D. Turturean,
+\href{https://hexagonmath.org/2612.13451v1}{An inverse theorem for the biased edge-isoperimetric inequality},
+Hexagon 2612.13451v1 (2026).
+\end{thebibliography}
+\end{document}

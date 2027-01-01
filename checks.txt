@@ -1,0 +1,9 @@
+Nonconstant monotone functions on four bits: 166
+Checks passed: 2148 with high coordinates: 2002 with extra certificate pins: 32
+Overlap and positive residual charge, with high pins: 169 with loss under 25%: 250
+Maximum lambda times optimum divided by W: 1.0
+Dual tribes lower bound for K(C) divided by exp(C)
+C= 10 width=     980 B/D=9.8992512 exp(-C)/D=0.860108052
+C= 30 width=   26940 B/D=29.9666296 exp(-C)/D=0.951205921
+C=100 width=  999800 B/D=99.9899990 exp(-C)/D=0.985111283
+C=300 width=26999400 B/D=299.9966666 exp(-C)/D=0.995012455
